@@ -75,7 +75,7 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 .course-thumb{height:150px;position:relative;}.course-thumb .bp{position:absolute;top:10px;left:10px;}.course-thumb .pt{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.8);color:#fff;padding:5px 12px;border-radius:50px;font-weight:700;font-size:13px;}
 .course-body{padding:16px;}.course-body h3{font-size:14px;font-weight:700;margin-bottom:5px;line-height:1.3;}.course-body p{font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:8px;}.course-meta{display:flex;gap:12px;font-size:11px;color:var(--muted);}
 
-/* APP LAYOUT — sidebar based (student & admin) */
+/* APP LAYOUT — sidebar based (student & profe) */
 .app-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 38px);}
 .app-sidebar{background:#1a1a2e;padding:18px 0;color:#fff;position:sticky;top:38px;height:calc(100vh - 38px);overflow-y:auto;}
 .app-sidebar .brand{padding:0 18px 16px;font-size:16px;font-weight:800;border-bottom:1px solid #2d2d4e;margin-bottom:8px;}.app-sidebar .brand span{color:var(--accent);}
@@ -208,15 +208,15 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
   .proto-sep{display:none;}
   .proto-btn{padding:5px 12px;font-size:10px;}
 
-  /* Hide sidebar, show mobile bottom nav */
+  /* Hide sidebar, show mobile bottom nav only if active */
   .app-layout{grid-template-columns:1fr;}
   .app-sidebar{display:none;}
-  .mobile-nav-toggle{display:block;}
+  .mobile-nav-toggle.is-active{display:block;}
 
   /* Add bottom padding so content doesn't hide behind bottom nav */
   .app-main{padding:20px 16px 80px;}
   .screen[data-group="student"]{padding-bottom:64px;}
-  .screen[data-group="admin"]{padding-bottom:64px;}
+  .screen[data-group="profe"]{padding-bottom:64px;}
 
   /* Stack grids */
   .grid-2,.grid-3{grid-template-columns:1fr;}
@@ -332,7 +332,7 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
   <span class="proto-sep"></span>
   <button class="proto-btn" id="pb-student" onclick="goProto('s-dashboard')">Demo Estudiante</button>
   <span class="proto-sep"></span>
-  <button class="proto-btn" id="pb-admin" onclick="goProto('a-courses')">Demo Admin</button>
+  <button class="proto-btn" id="pb-profe" onclick="goProto('a-courses')">Demo Profe</button>
 </div>
 
 <!-- TOAST -->
@@ -349,7 +349,7 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
     <p style="font-size:17px;opacity:.85;max-width:540px;margin:0 auto 32px;line-height:1.6;">Creá cursos, gestioná alumnos, cobrá con Stripe y seguí el progreso — todo desde una sola plataforma white-label.</p>
     <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
       <button class="btn btn-white" onclick="goProto('s-dashboard')">Ver demo alumno</button>
-      <button class="btn btn-outline-light" onclick="goProto('a-courses')">Ver demo admin</button>
+      <button class="btn btn-outline-light" onclick="goProto('a-courses')">Ver demo profe</button>
     </div>
     <div style="margin-top:24px;font-size:12px;opacity:.5;">Sin tarjeta · Setup en 48hs · White-label</div>
   </div>
@@ -761,12 +761,12 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 </div>
 
 <!-- ============================================================ -->
-<!--                       ADMIN SCREENS                          -->
+<!--                       PROFE SCREENS                          -->
 <!-- ============================================================ -->
 
-<template id="admin-sidebar-tpl">
+<template id="profe-sidebar-tpl">
   <div class="app-sidebar">
-    <div class="brand">Speak<span>Up</span> Admin</div>
+    <div class="brand">Speak<span>Up</span> Profe</div>
     <div class="brand-sub"><strong>SpeakUp Academy</strong>speakup-academy.com</div>
     <div class="nav-section">Contenido</div>
     <div class="nav-item" data-screen="a-courses"><span>📚</span> Cursos</div>
@@ -777,15 +777,15 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
     <div class="nav-item" data-screen="a-settings"><span>⚙️</span> Tenant</div>
     <div style="margin-top:auto;padding:16px 18px;border-top:1px solid #2d2d4e;display:flex;align-items:center;gap:10px;">
       <div class="avatar-sm" style="background:var(--danger);">A</div>
-      <div><div style="font-size:12px;font-weight:600;color:#ccc;">Admin</div><div style="font-size:10px;color:#666;">owner</div></div>
+      <div><div style="font-size:12px;font-weight:600;color:#ccc;">Profe</div><div style="font-size:10px;color:#666;">owner</div></div>
     </div>
   </div>
 </template>
 
 <!-- A: COURSES -->
-<div id="a-courses" class="screen" data-group="admin">
+<div id="a-courses" class="screen" data-group="profe">
   <div class="app-layout">
-    <div class="admin-sidebar-slot"></div>
+    <div class="profe-sidebar-slot"></div>
     <div class="app-main">
       <div class="page-title">Cursos</div>
       <div class="page-sub">Gestioná los cursos de tu academia</div>
@@ -808,9 +808,9 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 </div>
 
 <!-- A: COURSE EDIT (expanded module/lesson builder) -->
-<div id="a-edit" class="screen" data-group="admin">
+<div id="a-edit" class="screen" data-group="profe">
   <div class="app-layout">
-    <div class="admin-sidebar-slot"></div>
+    <div class="profe-sidebar-slot"></div>
     <div class="app-main">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
         <button class="btn-ghost" onclick="go('a-courses')">← Volver</button>
@@ -1006,9 +1006,9 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 </div>
 
 <!-- A: STUDENTS -->
-<div id="a-students" class="screen" data-group="admin">
+<div id="a-students" class="screen" data-group="profe">
   <div class="app-layout">
-    <div class="admin-sidebar-slot"></div>
+    <div class="profe-sidebar-slot"></div>
     <div class="app-main">
       <div class="page-title">Alumnos & Miembros</div>
       <div class="page-sub">Membresías del tenant</div>
@@ -1032,9 +1032,9 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 </div>
 
 <!-- A: ORDERS -->
-<div id="a-orders" class="screen" data-group="admin">
+<div id="a-orders" class="screen" data-group="profe">
   <div class="app-layout">
-    <div class="admin-sidebar-slot"></div>
+    <div class="profe-sidebar-slot"></div>
     <div class="app-main">
       <div class="page-title">Órdenes</div>
       <div class="page-sub">Transacciones del tenant</div>
@@ -1059,9 +1059,9 @@ textarea.form-input{resize:vertical;min-height:70px;}select.form-input{appearanc
 </div>
 
 <!-- A: SETTINGS -->
-<div id="a-settings" class="screen" data-group="admin">
+<div id="a-settings" class="screen" data-group="profe">
   <div class="app-layout">
-    <div class="admin-sidebar-slot"></div>
+    <div class="profe-sidebar-slot"></div>
     <div class="app-main">
       <div class="page-title">Configuración del Tenant</div>
       <div class="page-sub">Branding, dominios y datos</div>
@@ -1121,8 +1121,8 @@ function updateProtoBar(group) {
   document.getElementById('pb-landing').classList.toggle('active', group === 'landing');
   document.getElementById('pb-student').classList.toggle('active-accent', group === 'student');
   document.getElementById('pb-student').classList.toggle('active', false);
-  document.getElementById('pb-admin').classList.toggle('active', group === 'admin');
-  // remove accent class from landing/admin, add to student
+  document.getElementById('pb-profe').classList.toggle('active', group === 'profe');
+  // remove accent class from landing/profe, add to student
   if (group === 'student') {
     document.getElementById('pb-student').classList.add('active');
     document.getElementById('pb-student').classList.remove('active-accent');
@@ -1150,9 +1150,9 @@ function injectSidebars() {
     });
     slot.replaceWith(clone);
   });
-  const adminTpl = document.getElementById('admin-sidebar-tpl');
-  document.querySelectorAll('.admin-sidebar-slot').forEach(slot => {
-    const clone = adminTpl.content.cloneNode(true);
+  const profeTpl = document.getElementById('profe-sidebar-tpl');
+  document.querySelectorAll('.profe-sidebar-slot').forEach(slot => {
+    const clone = profeTpl.content.cloneNode(true);
     clone.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => go(item.dataset.screen));
     });
@@ -1216,8 +1216,9 @@ window.go = function(id) {
   // Show/hide correct mobile nav based on group
   const screen = document.getElementById(id);
   const group = screen ? screen.dataset.group : '';
-  document.getElementById('mobile-nav-student').style.display = group === 'student' ? 'block' : 'none';
-  document.getElementById('mobile-nav-admin').style.display = group === 'admin' ? 'block' : 'none';
+  // Use class toggle so CSS media query controls visibility (mobile only)
+  document.getElementById('mobile-nav-student').classList.toggle('is-active', group === 'student');
+  document.getElementById('mobile-nav-profe').classList.toggle('is-active', group === 'profe');
 };
 window.goProto = function(id) { go(id); };
 
@@ -1226,7 +1227,7 @@ injectSidebars();
 </script>
 
 <!-- Mobile bottom nav: Student -->
-<div class="mobile-nav-toggle" id="mobile-nav-student" style="display:none;">
+<div class="mobile-nav-toggle" id="mobile-nav-student">
   <div class="mobile-nav-inner">
     <button data-screen="s-dashboard" onclick="go('s-dashboard')">📊<span>Progreso</span></button>
     <button data-screen="s-catalog" onclick="go('s-catalog')">🎓<span>Cursos</span></button>
@@ -1235,8 +1236,8 @@ injectSidebars();
   </div>
 </div>
 
-<!-- Mobile bottom nav: Admin -->
-<div class="mobile-nav-toggle" id="mobile-nav-admin" style="display:none;">
+<!-- Mobile bottom nav: Profe -->
+<div class="mobile-nav-toggle" id="mobile-nav-profe">
   <div class="mobile-nav-inner">
     <button data-screen="a-courses" onclick="go('a-courses')">📚<span>Cursos</span></button>
     <button data-screen="a-students" onclick="go('a-students')">👥<span>Alumnos</span></button>
